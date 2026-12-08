@@ -1,6 +1,11 @@
 <header class="header">
   <h1 class="header-heading">
     <a href="{% url 'contact:index' %}" class="header-link">
+      <svg class="header-logo" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#5fd3c8"/>
+        <circle cx="18" cy="14" r="5" fill="#0f1b2a"/>
+        <path d="M8.5 28c1-5 4.8-7.5 9.5-7.5s8.5 2.5 9.5 7.5z" fill="#0f1b2a"/>
+      </svg>
       Agenda
     </a>
   </h1>
@@ -10,7 +15,7 @@
 
       {% if user.is_authenticated %}
         <li class="menu-item">
-          <a href="{% url 'contact:create' %}" class="menu-link">Create</a>
+          <a href="{% url 'contact:create' %}" class="menu-link menu-link--primary">Create</a>
         </li>
         <li class="menu-item">
           <a href="{% url 'contact:user_update' %}" class="menu-link">Profile</a>
@@ -21,24 +26,25 @@
       {% else %}
         <li class="menu-item">
           <a href="{% url 'contact:login' %}" class="menu-link">Login</a>
-        </li>      
+        </li>
         <li class="menu-item">
-          <a href="{% url 'contact:register' %}" class="menu-link">Register</a>
-        </li>      
+          <a href="{% url 'contact:register' %}" class="menu-link menu-link--primary">Register</a>
+        </li>
       {% endif %}
-    
+
     </ul>
   </nav>
 
   <div class="search">
-    <form 
-      action="{% url 'contact:search' %}" 
+    <form
+      action="{% url 'contact:search' %}"
       method="GET"
     >
-      <input 
-        type="search" 
+      <input
+        type="search"
         class="search-input"
         placeholder="Search"
+        aria-label="Search contacts"
         id="search"
         name="q"
         value="{{ request.GET.q.strip }}"
